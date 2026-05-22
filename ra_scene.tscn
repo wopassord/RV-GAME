@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://du5fsrahmy6em"]
+
+[ext_resource type="Script" uid="uid://doc23suynaigh" path="res://Rotation3D.gd" id="1_ipqnu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8i6ys"]
+
+[sub_resource type="Sky" id="Sky_ipqnu"]
+sky_material = SubResource("ProceduralSkyMaterial_8i6ys")
+
+[sub_resource type="Environment" id="Environment_oqm8y"]
+background_mode = 2
+sky = SubResource("Sky_ipqnu")
+ambient_light_source = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_isupc"]
+
+[node name="RaScene" type="Node3D" unique_id=1762356365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3841858e-07, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1904187874]
+environment = SubResource("Environment_oqm8y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1187634436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41510475, 0)
+mesh = SubResource("BoxMesh_isupc")
+script = ExtResource("1_ipqnu")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1228639761]
+transform = Transform3D(-0.9999559, 0.00518816, 0.007835012, 0.005202758, 0.99998474, 0.0018439217, -0.007825325, 0.0018846039, -0.99996763, 0.8965056, 1.085005, -1.4319656)
+fov = 91.1
+near = 0.059
+far = 4049.2
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1771127338]
+transform = Transform3D(-0.045666635, 0.6120224, -0.7895209, 0.40283749, 0.7345167, 0.54608357, 0.91413164, -0.2931108, -0.28008834, -4.1037354, 3.695763, -3.1695304)
